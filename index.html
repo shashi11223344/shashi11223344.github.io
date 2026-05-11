@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shashidhar Karravula — AI/ML Engineer</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0a0f;
+  --surface:#13131a;
+  --surface2:#1c1c27;
+  --border:#ffffff12;
+  --border2:#ffffff22;
+  --text:#f0f0f5;
+  --muted:#8888aa;
+  --dim:#55556a;
+  --accent:#7c6af7;
+  --accent2:#3ecfb2;
+  --accent3:#f76c6c;
+  --amber:#f7b96c;
+  --pink:#f76cb8;
+  --glow:rgba(124,106,247,0.18);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;font-size:15px;line-height:1.6;overflow-x:hidden}
+
+/* BACKGROUND MESH */
+body::before{
+  content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(ellipse 60% 50% at 10% 10%, rgba(124,106,247,0.12) 0%, transparent 70%),
+    radial-gradient(ellipse 50% 40% at 90% 80%, rgba(62,207,178,0.09) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 30% at 60% 40%, rgba(247,108,108,0.06) 0%, transparent 60%);
+}
+
+/* NOISE OVERLAY */
+body::after{
+  content:'';position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.025;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+}
+
+.wrap{position:relative;z-index:1;max-width:860px;margin:0 auto;padding:0 24px}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:16px 24px;display:flex;align-items:center;justify-content:space-between;backdrop-filter:blur(20px);background:rgba(10,10,15,0.7);border-bottom:0.5px solid var(--border)}
+.nav-logo{font-family:'Syne',sans-serif;font-weight:800;font-size:16px;letter-spacing:-.5px;color:var(--text)}
+.nav-logo span{color:var(--accent)}
+.nav-links{display:flex;gap:6px}
+.nav-links a{font-size:13px;color:var(--muted);text-decoration:none;padding:6px 14px;border-radius:99px;transition:all .2s}
+.nav-links a:hover{color:var(--text);background:var(--surface2)}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:120px 0 80px}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:500;color:var(--accent);letter-spacing:.12em;text-transform:uppercase;margin-bottom:24px;padding:6px 14px;background:rgba(124,106,247,.1);border:0.5px solid rgba(124,106,247,.3);border-radius:99px}
+.hero-eyebrow::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--accent);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.8)}}
+h1{font-family:'Syne',sans-serif;font-size:clamp(38px,7vw,68px);font-weight:800;line-height:1.05;letter-spacing:-2px;margin-bottom:20px}
+h1 .line2{background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-desc{font-size:16px;color:var(--muted);max-width:520px;line-height:1.75;margin-bottom:36px;font-weight:300}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:56px}
+.btn-primary{display:inline-flex;align-items:center;gap:8px;padding:12px 24px;background:#2563eb;color:#ffffff;font-family:'Syne',sans-serif;font-weight:700;font-size:14px;border-radius:10px;text-decoration:none;transition:all .2s;border:2px solid #3b82f6;cursor:pointer;letter-spacing:.01em}
+.btn-primary:hover{background:#1d4ed8;border-color:#2563eb;transform:translateY(-1px);box-shadow:0 4px 20px rgba(37,99,235,.5)}
+.btn-ghost{display:inline-flex;align-items:center;gap:8px;padding:12px 24px;background:transparent;color:var(--text);font-family:'Syne',sans-serif;font-weight:500;font-size:14px;border-radius:10px;text-decoration:none;border:0.5px solid var(--border2);transition:all .2s}
+.btn-ghost:hover{background:var(--surface2);transform:translateY(-1px)}
+.stat-row{display:flex;flex-wrap:wrap;gap:0;border:0.5px solid var(--border2);border-radius:14px;overflow:hidden;background:var(--surface)}
+.stat{flex:1;min-width:100px;padding:20px 24px;text-align:center;border-right:0.5px solid var(--border)}
+.stat:last-child{border-right:none}
+.stat-val{font-family:'Syne',sans-serif;font-size:28px;font-weight:800;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.stat-lbl{font-size:12px;color:var(--muted);margin-top:2px}
+
+/* CONTACT CHIPS */
+.contact-bar{display:flex;flex-wrap:wrap;gap:10px;margin-top:40px}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:10px;border:0.5px solid var(--border2);background:var(--surface);font-size:13px;text-decoration:none;color:var(--muted);transition:all .2s;cursor:pointer}
+.chip:hover{border-color:var(--accent);color:var(--text);background:var(--surface2);transform:translateY(-1px)}
+.chip svg{width:15px;height:15px;flex-shrink:0}
+.chip.accent{border-color:rgba(124,106,247,.4);color:var(--accent)}
+.chip.teal{border-color:rgba(62,207,178,.3);color:var(--accent2)}
+.chip.gh{border-color:rgba(240,240,245,.2);color:var(--text)}
+
+/* SECTIONS */
+section{padding:80px 0}
+.section-label{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:600;color:var(--muted);letter-spacing:.15em;text-transform:uppercase;margin-bottom:16px}
+.section-label::before{content:'';display:block;width:20px;height:1px;background:var(--muted)}
+h2{font-family:'Syne',sans-serif;font-size:clamp(26px,4vw,36px);font-weight:800;letter-spacing:-1px;margin-bottom:40px;line-height:1.15}
+h2 span{color:var(--accent)}
+
+/* FILTER */
+.filter-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.filt{padding:7px 16px;border-radius:99px;font-size:13px;border:0.5px solid var(--border2);background:transparent;color:var(--muted);cursor:pointer;transition:all .2s;font-family:'DM Sans',sans-serif}
+.filt:hover{color:var(--text);border-color:var(--border2);background:var(--surface2)}
+.filt.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+
+/* PROJECT CARDS */
+.proj-grid{display:grid;gap:14px}
+.pcard{background:var(--surface);border:0.5px solid var(--border);border-radius:16px;overflow:hidden;transition:all .25s;cursor:pointer}
+.pcard:hover{border-color:var(--border2);transform:translateY(-2px);box-shadow:0 8px 40px rgba(0,0,0,.4)}
+.pcard.open{border-color:var(--accent);box-shadow:0 0 0 1px rgba(124,106,247,.2),0 8px 40px rgba(0,0,0,.4)}
+.pcard-head{padding:20px 22px;display:flex;align-items:flex-start;gap:14px}
+.pcard-icon{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:20px}
+.ic-blue{background:rgba(124,106,247,.15)}
+.ic-teal{background:rgba(62,207,178,.12)}
+.ic-amber{background:rgba(247,185,108,.12)}
+.ic-pink{background:rgba(247,108,184,.12)}
+.pcard-meta{flex:1}
+.pcard-top-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px}
+.pcard-name{font-family:'Syne',sans-serif;font-size:15px;font-weight:700;letter-spacing:-.3px}
+.badge{font-size:11px;padding:2px 9px;border-radius:99px;font-weight:500}
+.b-prod{background:rgba(124,106,247,.15);color:var(--accent)}
+.b-intern{background:rgba(62,207,178,.12);color:var(--accent2)}
+.pcard-sub{font-size:13px;color:var(--muted)}
+.pcard-tags{display:flex;flex-wrap:wrap;gap:6px;padding:0 22px 16px}
+.ptag{font-size:11.5px;padding:3px 10px;border-radius:6px;border:0.5px solid var(--border);color:var(--muted);background:var(--surface2)}
+.ptag.hi{border-color:rgba(124,106,247,.3);color:var(--accent);background:rgba(124,106,247,.08)}
+.ptag.teal{border-color:rgba(62,207,178,.3);color:var(--accent2);background:rgba(62,207,178,.07)}
+.ptag.amber{border-color:rgba(247,185,108,.3);color:var(--amber);background:rgba(247,185,108,.07)}
+.ptag.pink{border-color:rgba(247,108,184,.3);color:var(--pink);background:rgba(247,108,184,.07)}
+.pcard-body{max-height:0;overflow:hidden;transition:max-height .4s ease}
+.pcard.open .pcard-body{max-height:400px}
+.pcard-inner{padding:0 22px 22px;border-top:0.5px solid var(--border)}
+.pcard-inner ul{padding:14px 0 0 0;list-style:none}
+.pcard-inner li{font-size:13.5px;color:#b0b0cc;padding:.35rem 0 .35rem 1.2rem;position:relative;line-height:1.6}
+.pcard-inner li::before{content:'▸';position:absolute;left:0;color:var(--accent);font-size:10px;top:.45rem}
+.gh-btn{display:inline-flex;align-items:center;gap:6px;margin-top:12px;font-size:12.5px;color:var(--accent2);text-decoration:none;padding:6px 12px;border:0.5px solid rgba(62,207,178,.3);border-radius:8px;transition:all .2s}
+.gh-btn:hover{background:rgba(62,207,178,.08)}
+.expand-caret{margin-left:auto;color:var(--dim);font-size:18px;transition:transform .3s;flex-shrink:0;line-height:1}
+.pcard.open .expand-caret{transform:rotate(180deg);color:var(--accent)}
+
+/* EXPERIENCE */
+.exp-list{display:grid;gap:14px}
+.ecard{background:var(--surface);border:0.5px solid var(--border);border-radius:16px;padding:22px 24px;position:relative;overflow:hidden;transition:border-color .2s}
+.ecard::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(180deg,var(--accent),var(--accent2))}
+.ecard:hover{border-color:var(--border2)}
+.ecard-header{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:6px;flex-wrap:wrap}
+.ecard-role{font-family:'Syne',sans-serif;font-size:16px;font-weight:700;letter-spacing:-.3px}
+.ecard-dates{font-size:12px;color:var(--muted);padding:3px 10px;background:var(--surface2);border-radius:99px;white-space:nowrap}
+.ecard-company{font-size:13px;color:var(--accent2);margin-bottom:14px}
+.ecard ul{list-style:none;padding:0}
+.ecard li{font-size:13.5px;color:#b0b0cc;padding:.3rem 0 .3rem 1.2rem;position:relative;line-height:1.55}
+.ecard li::before{content:'→';position:absolute;left:0;color:var(--dim);font-size:11px;top:.38rem}
+
+/* SKILLS */
+.skills-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.scard{background:var(--surface);border:0.5px solid var(--border);border-radius:14px;padding:18px 20px;transition:border-color .2s}
+.scard:hover{border-color:var(--border2)}
+.scard-title{font-family:'Syne',sans-serif;font-size:13px;font-weight:700;letter-spacing:.04em;margin-bottom:12px;display:flex;align-items:center;gap:7px}
+.scard-title .dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.dt-acc{background:var(--accent)}
+.dt-teal{background:var(--accent2)}
+.dt-amber{background:var(--amber)}
+.dt-pink{background:var(--pink)}
+.pill-wrap{display:flex;flex-wrap:wrap;gap:6px}
+.spill{font-size:12px;padding:4px 11px;border-radius:7px;border:0.5px solid var(--border);color:var(--muted);background:var(--surface2);transition:all .2s}
+.spill.h{border-color:rgba(124,106,247,.35);color:var(--accent);background:rgba(124,106,247,.08)}
+.spill:hover{border-color:var(--border2);color:var(--text)}
+
+/* ABOUT */
+.about-box{background:var(--surface);border:0.5px solid var(--border);border-radius:16px;padding:28px;margin-bottom:14px;position:relative;overflow:hidden}
+.about-box::after{content:'';position:absolute;top:-60px;right:-60px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(124,106,247,.08),transparent 70%)}
+.about-box p{font-size:15px;color:#b0b0cc;line-height:1.8;font-weight:300}
+.edu-card{display:flex;align-items:center;gap:16px;background:var(--surface);border:0.5px solid var(--border);border-radius:14px;padding:18px 22px;margin-bottom:14px}
+.edu-icon{width:44px;height:44px;border-radius:12px;background:rgba(62,207,178,.1);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+.edu-name{font-family:'Syne',sans-serif;font-size:14px;font-weight:700;letter-spacing:-.2px;margin-bottom:3px}
+.edu-sub{font-size:12.5px;color:var(--muted)}
+.cert-list{display:grid;gap:10px}
+.cert{display:flex;align-items:center;gap:12px;background:var(--surface);border:0.5px solid var(--border);border-radius:12px;padding:14px 18px;transition:border-color .2s}
+.cert:hover{border-color:var(--border2)}
+.cert-icon{font-size:20px}
+.cert-name{font-size:13.5px;font-weight:500}
+.cert-issuer{font-size:12px;color:var(--muted);margin-top:1px}
+
+/* FOOTER */
+footer{border-top:0.5px solid var(--border);padding:32px 0;text-align:center}
+footer p{font-size:13px;color:var(--dim)}
+footer span{color:var(--accent)}
+
+/* HIDDEN */
+.proj-hidden{display:none}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--surface2);border-radius:3px}
+
+/* RESPONSIVE */
+@media(max-width:600px){
+  .skills-grid{grid-template-columns:1fr}
+  .stat-row{flex-direction:column}
+  .stat{border-right:none;border-bottom:0.5px solid var(--border)}
+  .stat:last-child{border-bottom:none}
+  h1{letter-spacing:-1px}
+  nav .nav-links{display:none}
+}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+.hero>*{animation:fadeUp .6s ease both}
+.hero-eyebrow{animation-delay:.1s}
+h1{animation-delay:.2s}
+.hero-desc{animation-delay:.3s}
+.hero-cta{animation-delay:.4s}
+.stat-row{animation-delay:.5s}
+.contact-bar{animation-delay:.6s}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Shashidhar <span>Karravula</span></div>
+  <div class="nav-links">
+    <a href="#projects">Projects</a>
+    <a href="#experience">Experience</a>
+    <a href="#skills">Skills</a>
+    <a href="#about">About</a>
+    <a href="mailto:shashidharkarravula@gmail.com" class="btn-primary" style="padding:7px 18px;font-size:13px;background:#2563eb;color:#ffffff;border:2px solid #3b82f6">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="wrap">
+<section class="hero" id="home">
+  <div class="hero-eyebrow">Available for opportunities</div>
+  <h1>AI/ML Engineer<br><span class="line2">Building Intelligent<br>Systems</span></h1>
+  <p class="hero-desc">Specialising in LLM integration, agentic AI, MCP server pipelines, and autonomous trading automation. Turning complex AI ideas into production-grade systems.</p>
+  <div class="hero-cta">
+    <a href="#projects" class="btn-primary">View Projects</a>
+    <a href="#about" class="btn-ghost">About Me</a>
+  </div>
+  <div class="stat-row">
+    <div class="stat"><div class="stat-val">22%</div><div class="stat-lbl">Trade accuracy gain</div></div>
+    <div class="stat"><div class="stat-val">15%</div><div class="stat-lbl">ROI uplift</div></div>
+    <div class="stat"><div class="stat-val">99%+</div><div class="stat-lbl">System uptime</div></div>
+    <div class="stat"><div class="stat-val">1+</div><div class="stat-lbl">Year production exp.</div></div>
+  </div>
+  <div class="contact-bar">
+    <a class="chip teal" href="tel:+916304986572">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.01 1.18 2 2 0 012 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 14.92z"/></svg>
+      +91-6304986572
+    </a>
+    <a class="chip accent" href="mailto:shashidharkarravula@gmail.com">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+      shashidharkarravula@gmail.com
+    </a>
+    <a class="chip accent" href="https://www.linkedin.com/in/shashidhar-karravula-0082932a0/" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+      LinkedIn
+    </a>
+    <a class="chip gh" href="https://github.com/shashi11223344" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+      GitHub
+    </a>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-label">Work</div>
+  <h2>Featured <span>Projects</span></h2>
+  <div class="filter-row">
+    <button class="filt on" onclick="filterProj('all',this)">All (4)</button>
+    <button class="filt" onclick="filterProj('prod',this)">⚡ Production</button>
+    <button class="filt" onclick="filterProj('intern',this)">🎓 Internship</button>
+  </div>
+  <div class="proj-grid">
+
+    <div class="pcard" data-cat="prod" onclick="toggleCard(this)">
+      <div class="pcard-head">
+        <div class="pcard-icon ic-blue">🤖</div>
+        <div class="pcard-meta">
+          <div class="pcard-top-row">
+            <span class="pcard-name">AI-Powered Grid Trading Engine</span>
+            <span class="badge b-prod">⚡ Production</span>
+          </div>
+          <div class="pcard-sub">Multi-LLM decision making · self-healing architecture</div>
+        </div>
+        <span class="expand-caret">⌄</span>
+      </div>
+      <div class="pcard-tags">
+        <span class="ptag hi">CrewAI</span><span class="ptag hi">Claude AI</span><span class="ptag hi">RAG</span>
+        <span class="ptag">LangGraph</span><span class="ptag">MySQL</span><span class="ptag">TCP Socket</span><span class="ptag">Python</span>
+      </div>
+      <div class="pcard-body">
+        <div class="pcard-inner">
+          <ul>
+            <li>Built CrewAI agents (Trend Agent + Market Agent) to fetch live crypto prices and real-time market conditions, feeding structured context into a Claude AI-powered multi-LLM pipeline.</li>
+            <li>Engineered a Retrieval-Augmented Generation input system referencing historical grid parameters from MySQL DB, enabling LLMs to generate optimized Grid Bot inputs tuned to live conditions.</li>
+            <li>Designed TCP socket layer between LLM service and trade engine for low-latency delivery; self-healing loop triggers automatic LLM re-analysis on failure — achieving 99%+ uptime.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="pcard" data-cat="prod" onclick="toggleCard(this)">
+      <div class="pcard-head">
+        <div class="pcard-icon ic-teal">🛠️</div>
+        <div class="pcard-meta">
+          <div class="pcard-top-row">
+            <span class="pcard-name">AI-Driven Grid Trading Platform</span>
+            <span class="badge b-prod">⚡ Production</span>
+          </div>
+          <div class="pcard-sub">Multi-tool MCP architecture · live trade execution</div>
+        </div>
+        <span class="expand-caret">⌄</span>
+      </div>
+      <div class="pcard-tags">
+        <span class="ptag hi">MCP Tools</span><span class="ptag hi">Claude Desktop</span><span class="ptag teal">Random Forest</span>
+        <span class="ptag">RAG</span><span class="ptag">REST API</span><span class="ptag">MySQL</span>
+      </div>
+      <div class="pcard-body">
+        <div class="pcard-inner">
+          <ul>
+            <li>Developed custom MCP tools (Market, DB, ML, Generation, Exchange) in Claude Desktop — users generate grid bot inputs and place live trades via natural language chat.</li>
+            <li>Built a self-improving ML Tool using Random Forest that retrains on every new grid input, combining live market data and RAG-style historical context for optimal parameter generation.</li>
+            <li>Engineered Exchange Tool with secure API/secret key management to execute live Buy/Sell grid orders from Claude Desktop — completing the full loop from chat to live trade.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="pcard" data-cat="intern" onclick="toggleCard(this)">
+      <div class="pcard-head">
+        <div class="pcard-icon ic-amber">📈</div>
+        <div class="pcard-meta">
+          <div class="pcard-top-row">
+            <span class="pcard-name">Asian Paints Stock Price Prediction</span>
+            <span class="badge b-intern">🎓 Internship</span>
+          </div>
+          <div class="pcard-sub">Time-series forecasting · historical data 2000–2021</div>
+        </div>
+        <span class="expand-caret">⌄</span>
+      </div>
+      <div class="pcard-tags">
+        <span class="ptag amber">LSTM</span><span class="ptag amber">ARIMA</span><span class="ptag amber">GRU</span>
+        <span class="ptag">Neural Networks</span><span class="ptag">Python</span><span class="ptag">EDA</span>
+      </div>
+      <div class="pcard-body">
+        <div class="pcard-inner">
+          <ul>
+            <li>Developed a forecasting model using historical data from 2000 to 2021, achieving a 15% improvement in prediction accuracy.</li>
+            <li>Conducted exploratory data analysis (EDA) to identify trends and improve model performance across LSTM, ARIMA, and GRU architectures.</li>
+          </ul>
+          <a class="gh-btn" href="https://github.com/shashi11223344" target="_blank" rel="noopener">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+            View on GitHub
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="pcard" data-cat="intern" onclick="toggleCard(this)">
+      <div class="pcard-head">
+        <div class="pcard-icon ic-pink">🔍</div>
+        <div class="pcard-meta">
+          <div class="pcard-top-row">
+            <span class="pcard-name">Fake News Detection using NLP</span>
+            <span class="badge b-intern">🎓 Internship</span>
+          </div>
+          <div class="pcard-sub">Natural language processing · deep learning classification</div>
+        </div>
+        <span class="expand-caret">⌄</span>
+      </div>
+      <div class="pcard-tags">
+        <span class="ptag" style="border-color:rgba(247,108,184,.3);color:var(--pink);background:rgba(247,108,184,.07)">NLP</span>
+        <span class="ptag" style="border-color:rgba(247,108,184,.3);color:var(--pink);background:rgba(247,108,184,.07)">Deep Learning</span>
+        <span class="ptag" style="border-color:rgba(247,108,184,.3);color:var(--pink);background:rgba(247,108,184,.07)">Logistic Regression</span>
+        <span class="ptag">Python</span><span class="ptag">Preprocessing</span>
+      </div>
+      <div class="pcard-body">
+        <div class="pcard-inner">
+          <ul>
+            <li>Built a robust system for detecting fake news, achieving high classification accuracy through logistic regression and deep learning.</li>
+            <li>Implemented preprocessing techniques to optimize NLP workflows and ensure robust model performance across diverse datasets.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-label">Career</div>
+  <h2>Work <span>Experience</span></h2>
+  <div class="exp-list">
+    <div class="ecard">
+      <div class="ecard-header">
+        <span class="ecard-role">AI/ML Engineer</span>
+        <span class="ecard-dates">Apr 2025 – Feb 2026</span>
+      </div>
+      <div class="ecard-company">🏢 Torus Kling Fintech · Hyderabad</div>
+      <ul>
+        <li>Built MCP server pipelines integrating Claude AI for real-time crypto analysis and autonomous trade execution — cutting manual setup time by 80%.</li>
+        <li>Engineered EMA crossover, RSI/MACD multi-indicator signal fusion strategies — improving trade accuracy by 22% and ROI by 15%.</li>
+        <li>Developed self-healing event-driven agentic AI workflow using LangGraph that auto-recovered failed trading processes, achieving 99%+ system uptime.</li>
+        <li>Integrated REST APIs connecting data vendors, execution engines, and monitoring dashboards into a unified AI-powered trading platform.</li>
+      </ul>
+    </div>
+    <div class="ecard">
+      <div class="ecard-header">
+        <span class="ecard-role">Data Science Intern</span>
+        <span class="ecard-dates">Nov 2023 – May 2024</span>
+      </div>
+      <div class="ecard-company">🏢 AI Variant · Bangalore</div>
+      <ul>
+        <li>Built NLP text classification pipeline and LSTM time-series forecasting model achieving 87% accuracy and 18% lower MAPE.</li>
+        <li>Developed Retrieval-Augmented Generation pipelines and agentic AI workflows; automated EDA reporting using Pandas, Matplotlib, and Power BI.</li>
+        <li>Delivered Asian Paints stock price prediction (15% accuracy boost) and a fake news detection system using deep learning.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label">Expertise</div>
+  <h2>Technical <span>Skills</span></h2>
+  <div class="skills-grid">
+    <div class="scard">
+      <div class="scard-title"><span class="dot dt-acc"></span>AI / LLM</div>
+      <div class="pill-wrap">
+        <span class="spill h">Claude AI</span><span class="spill h">LangChain</span><span class="spill h">LangGraph</span>
+        <span class="spill h">CrewAI</span><span class="spill h">MCP Servers</span><span class="spill">Agentic AI</span>
+        <span class="spill">RAG</span><span class="spill">Prompt Engineering</span>
+      </div>
+    </div>
+    <div class="scard">
+      <div class="scard-title"><span class="dot dt-teal"></span>ML / Data Science</div>
+      <div class="pill-wrap">
+        <span class="spill">Scikit-learn</span><span class="spill">TensorFlow</span><span class="spill">PyTorch</span>
+        <span class="spill">NLP</span><span class="spill">LSTM</span><span class="spill">ARIMA</span><span class="spill">GRU</span>
+        <span class="spill">Time Series</span><span class="spill">Pandas</span><span class="spill">NumPy</span><span class="spill">Matplotlib</span>
+      </div>
+    </div>
+    <div class="scard">
+      <div class="scard-title"><span class="dot dt-amber"></span>Languages & DB</div>
+      <div class="pill-wrap">
+        <span class="spill h">Python</span><span class="spill">MySQL</span>
+      </div>
+    </div>
+    <div class="scard">
+      <div class="scard-title"><span class="dot dt-pink"></span>Infrastructure</div>
+      <div class="pill-wrap">
+        <span class="spill">FastAPI</span><span class="spill">REST APIs</span><span class="spill">WebSocket</span><span class="spill">TCP Socket</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-label">About</div>
+  <h2>Who I <span>Am</span></h2>
+  <div class="about-box">
+    <p>AI/ML Engineer with 1+ year of production experience building LLM-integrated systems, MCP server pipelines, and autonomous trading automation. Proficient in Python, LangChain, LangGraph, Retrieval-Augmented Generation, and agentic AI workflows. I love turning complex AI ideas into real, working systems that deliver measurable results — from a 22% gain in trade accuracy to 99%+ uptime on self-healing architectures.</p>
+  </div>
+
+  <div class="edu-card">
+    <div class="edu-icon">🎓</div>
+    <div>
+      <div class="edu-name">B.Tech – Electrical & Electronics Engineering</div>
+      <div class="edu-sub">Avanthi Institute of Engineering and Technology, Hyderabad · 2020 – 2023</div>
+    </div>
+  </div>
+
+  <div style="margin-top:28px;margin-bottom:14px;font-family:'Syne',sans-serif;font-size:13px;font-weight:700;color:var(--muted);letter-spacing:.1em;text-transform:uppercase">Certifications</div>
+  <div class="cert-list">
+    <div class="cert">
+      <span class="cert-icon">🏆</span>
+      <div>
+        <div class="cert-name">Data Visualisation: Empowering Business with Effective Insights</div>
+        <div class="cert-issuer">Tata Group · Forage</div>
+      </div>
+    </div>
+    <div class="cert">
+      <span class="cert-icon">🏆</span>
+      <div>
+        <div class="cert-name">Data Science Certification</div>
+        <div class="cert-issuer">ExcelR</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</div><!-- end wrap -->
+
+<footer>
+  <p>Designed & built by <span>Shashidhar Karravula</span> · <a href="mailto:shashidharkarravula@gmail.com" style="color:var(--accent);text-decoration:none">shashidharkarravula@gmail.com</a></p>
+</footer>
+
+<script>
+function toggleCard(card){
+  const wasOpen=card.classList.contains('open');
+  document.querySelectorAll('.pcard.open').forEach(c=>{if(c!==card){c.classList.remove('open')}});
+  card.classList.toggle('open',!wasOpen);
+}
+function filterProj(cat,btn){
+  document.querySelectorAll('.filt').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  document.querySelectorAll('.pcard').forEach(card=>{
+    if(cat==='all'||card.dataset.cat===cat){
+      card.style.display='';
+    } else {
+      card.style.display='none';
+    }
+  });
+}
+
+// Smooth reveal on scroll
+const obs=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.style.opacity='1';
+      e.target.style.transform='translateY(0)';
+    }
+  });
+},{threshold:0.08});
+document.querySelectorAll('.pcard,.ecard,.scard,.about-box,.edu-card,.cert,.stat-row').forEach(el=>{
+  el.style.opacity='0';
+  el.style.transform='translateY(20px)';
+  el.style.transition='opacity .5s ease, transform .5s ease';
+  obs.observe(el);
+});
+</script>
+</body>
+</html>
